@@ -117,7 +117,7 @@ REDIS_URL=redis://localhost:6379
 
 TEMPORAL_ADDRESS=localhost:7233
 TEMPORAL_NAMESPACE=default
-TEMPORAL_TASK_QUEUE=hotel-offers
+TEMPORAL_TASK_QUEUE=hotel-offer-queue
 
 SUPPLIER_A_BASE_URL=http://localhost:3000/supplierA
 SUPPLIER_B_BASE_URL=http://localhost:3000/supplierB

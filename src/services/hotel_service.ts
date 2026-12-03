@@ -5,17 +5,18 @@ import type { HotelOffer } from '../types/hotel.types.js';
 import { logger } from '../config/logger.js';
 import { AppError } from '../errors/app-error.js';
 
+const TEMPORAL_TASK_QUEUE = process.env.TEMPORAL_TASK_QUEUE ?? '';
 
 export async function getHotelOffers(city: string, minPrice: number, maxPrice: number): Promise<HotelOffer[]> {
     logger.info({ city }, 'Getting hotel offers for city');
-     const cacheExists = await hasHotelsCache(city);
+    const cacheExists = await hasHotelsCache(city);
     try {
      if (!cacheExists) {
         const client = getTemporalClient();
         const result = await client.workflow.execute(
              hotelOfferWorkflow,
              {
-               taskQueue: 'hotel-offer-queue',
+               taskQueue: TEMPORAL_TASK_QUEUE,
                workflowId: `hotel-offers-${city}-${Date.now()}`,
                args: [{ city }],
              },

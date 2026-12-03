@@ -2,7 +2,6 @@ import type { SupplierHotel } from '../../../types/hotel.types.js';
 import { logger } from '../../../config/logger.js';
 
 const SUPPLIER_A_BASE_URL = process.env.SUPPLIER_A_BASE_URL ?? 'http://localhost:3000/supplierA';
-
 const SUPPLIER_B_BASE_URL = process.env.SUPPLIER_B_BASE_URL ?? 'http://localhost:3000/supplierB';
 
 async function fetchSupplierHotels(

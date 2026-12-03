@@ -1,7 +1,5 @@
 import { Client, Connection } from '@temporalio/client';
 
-const TEMPORAL_ADDRESS = process.env.TEMPORAL_ADDRESS ?? 'localhost:7233';
-
 let temporalClient: Client | null = null;
 
 export async function connectTemporal(): Promise<void> {
@@ -10,12 +8,12 @@ export async function connectTemporal(): Promise<void> {
   }
 
   const connection = await Connection.connect({
-    address: TEMPORAL_ADDRESS,
+    address: process.env.TEMPORAL_ADDRESS,
   });
 
   temporalClient = new Client({
     connection,
-    namespace: 'default',
+    namespace: process.env.TEMPORAL_NAMESPACE,
   });
 
   console.log('Temporal Client connected successfully');
